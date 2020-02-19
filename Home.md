@@ -94,4 +94,39 @@ public static void main(String[] args) {
     }
 ```
 
-## 직렬화 원리
+## 직렬화
+protocol buffer의 직렬화는 proto파일에 정의된 데이터를 기준으로 byte stream으로 변환한다.
+다음은 proto 파일에 정의된 Person에 대한 스키마이다.
+```
+message Person {
+    required string user_name        = 1;
+    optional int64  favourite_number = 2;
+    repeated string interests        = 3;
+}
+```
+Person에 데이터가 다음과 같이 들어간 경우
+```
+{
+  “userName”: “Martin”,
+  “favouriteNumber”: 1337,
+  “interests”: [“daydreaming”, “hacking”] 
+}
+```
+proto에서 정의된 0~5까지 정의된 데이터타입별 지정된 값이다.
+각 데이터 앞의 1byte의 상위 5bit는 proto파일에 정의된 필드값과 하위 3bit는 데이터 타입에 대한 값이 들어간다.
+그 뒤에 데이터가 문자열이면 2byte는 문자열의 길이가 저장되고 이어서 실제 문자열데이터가 들어간다.
+숫자인 경우는 다음과 같은 규칙에 의해 저장된다.
+먼저 protocol buffer에서의 정수처리 방식은 다음과 같다.
+1. 기록되는 정수의 값을 7bit로 나눈다.
+2. 상위 byte를 하위 byte로 재배치한다.
+우선 1byte에서 최상위 bit는(most significant bit, 줄여서 msb) 다음에 이어지는 데이터가 있는경우 1 아니면 0을 기록한다.
+그래서 2^6의 데이터는 1byte로 처리가 되지만 그 이상으로 값이 들어가는 경우 
+|	0	|	Varint	|	int32, int64, uint32, uint64, sint32, sint64, bool, enum	|
+|	-	|	-	|	-	|
+|	1	|	64-bit	|	fixed64, sfixed64, double	|
+|	2	|	Length-delimited	|	string, bytes, embedded messages, packed repeated fields	|
+|	3	|	Start group	|	groups (deprecated)	|
+|	4	|	End group	|	groups (deprecated)	|
+|	5	|	32-bit	|	fixed32, sfixed32, float	|
+<img src="https://user-images.githubusercontent.com/58679425/74804819-afb4a100-5324-11ea-9691-410bbf81a344.png" width=787 height=300 />  
+
