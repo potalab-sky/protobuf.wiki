@@ -130,3 +130,6 @@ proto에서 정의된 0~5까지 정의된 데이터타입별 지정된 값이다
 |	5	|	32-bit	|	fixed32, sfixed32, float	|
 <img src="https://user-images.githubusercontent.com/58679425/74804819-afb4a100-5324-11ea-9691-410bbf81a344.png" width=787 height=300 />  
 
+https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html
+https://developers.google.com/protocol-buffers/docs/encoding?hl=ko
+https://jeong-pro.tistory.com/190?category=793489
