@@ -61,23 +61,23 @@ message AddressBook {
   repeated Person person = 1;
 }
 ```
-첫째 줄은 proto 버전이 명시되어야 한다.(proto2 또는 proto3)
-지정된 package명은 c++에서는 namespace로 java에선 package로 적용된다.
-option java_는 protoc compiler로 java로 변환시 적용되는 옵션이다.(기존의 package 옵션보다 우선시함)
-데이터의 object는 message 단위로 정의가 되고, 열거형(enum)을 정의할 경우 값의 시작은 0으로 설정되어야 한다.(proto2와의 호환으로 인해)
+첫째 줄은 proto 버전이 명시되어야 한다.(proto2 또는 proto3)  
+지정된 package명은 c++에서는 namespace로 java에선 package로 적용된다.  
+option java_는 protoc compiler로 java로 변환시 적용되는 옵션이다.(기존의 package 옵션보다 우선시함)  
+데이터의 object는 message 단위로 정의가 되고, 열거형(enum)을 정의할 경우 값의 시작은 0으로 설정되어야 한다.(proto2와의 호환으로 인해)  
 데이터 타입 앞의 repearted는 해당 데이터가 list로 정의됨을 의미한다.
 
-### 2. protoc compiler로 class파일 생성
-2.1 설치 방법
-  protoc complier 설치는 c++ 프로젝트를 빌드하거나 
-  https://github.com/protocolbuffers/protobuf/releases 해당 url로 접속 후 현재 os에 맞는 compiler를 다운받아 설치한다.
-  또는 homebrew로 설치 가능하다.(https://hwiyong.tistory.com/164)
-  2.2 기본 사용법 (protoc -h 를 입력하면 옵션을 확인 할 수 있다.) / protoc [OPTION] PROTO_FILES
-  brew로 설치하지 않은경우 protoc 경로를 지정해 주어야한다.
-  ./protoc --proto_path=/Users/proto/directory/path --java_out=./ protofile.proto
-  c++ 클래스의 결과물을 얻고 싶은경우 --java_out -> --cpp_out으로 변경해주면 된다.
+### 2. protoc compiler로 class파일 생성   
+2.1 설치 방법  
+  protoc complier 설치는 c++ 프로젝트를 빌드하거나  
+  https://github.com/protocolbuffers/protobuf/releases 해당 url로 접속 후 현재 os에 맞는 compiler를 다운받아 설치한다.  
+  또는 homebrew로 설치 가능하다.(https://hwiyong.tistory.com/164)  
+  2.2 기본 사용법 (protoc -h 를 입력하면 옵션을 확인 할 수 있다.) / protoc [OPTION] PROTO_FILES  
+  brew로 설치하지 않은경우 protoc 경로를 지정해 주어야한다.  
+  ./protoc --proto_path=/Users/proto/directory/path --java_out=./ protofile.proto  
+  c++ 클래스의 결과물을 얻고 싶은경우 --java_out -> --cpp_out으로 변경해주면 된다.  
   
-### 3. protocol buffer 프로젝트에서 빌드한 API(library)를 참조해 protoc compiler로 작성된 class파일을 통해 데이터 직렬화
+### 3. 프로젝트에서 빌드한 API(library)를 참조해 protoc compiler로 작성된 class파일을 통해 데이터 직렬화
 3.1 예제 코드(1.1.2의 .proto 파일양식으로 생성한 java class)
 ```
 public static void main(String[] args) {
