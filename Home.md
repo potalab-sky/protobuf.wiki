@@ -138,7 +138,7 @@ https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffer
 필드값의 범위는 1 ~ 536,870,911(4byte에서 하위 3bit를 제외한 값)이고,  
 19000 ~ 19999의 값은 protocol buffer의 구현을 위해 지정된 값으로 사용 할 수 없다.
 
-참조
+참조  
 https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html  
 https://developers.google.com/protocol-buffers/docs/encoding?hl=ko  
 https://jeong-pro.tistory.com/190?category=793489  
