@@ -69,7 +69,7 @@ option java_는 protoc compiler로 java로 변환시 적용되는 옵션이다.(
 
 ### 2. protoc compiler로 class파일 생성   
 2.1 설치 방법  
-  protoc complier 설치는 c++ 프로젝트를 빌드하거나  
+  protoc complier 설치는 c++ 프로젝트를 빌드하거나,  
   https://github.com/protocolbuffers/protobuf/releases 해당 url로 접속 후 현재 os에 맞는 compiler를 다운받아 설치한다.  
   또는 homebrew로 설치 가능하다.(https://hwiyong.tistory.com/164)  
   2.2 기본 사용법 (protoc -h 를 입력하면 옵션을 확인 할 수 있다.) / protoc [OPTION] PROTO_FILES  
