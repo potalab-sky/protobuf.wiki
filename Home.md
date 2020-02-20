@@ -1,6 +1,6 @@
 # Protocol Buffer
 
-## 언어별 library 빌드 현황
+## 언어별 library 빌드
 ### Java
 자바 프로젝트로 protobuf.jar 빌드 실패 -> maven으로 설치 ( maven repository를 통해 )
 ### C++
