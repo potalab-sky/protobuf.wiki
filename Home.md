@@ -115,7 +115,7 @@ Person에 데이터가 다음과 같이 들어간 경우
 위와 같이 proto파일이 정의되고 데이터가 들어간경우 위의 데이터의 크기는 82byte이다.  
 하지만 protocol buffer의 방식으로 직렬화를 하면 33byte로 줄일 수 있다.  
 <img src="https://user-images.githubusercontent.com/58679425/74804819-afb4a100-5324-11ea-9691-410bbf81a344.png" width=787 height=300 />  
-
+https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html  
 
 아래의 표는 proto에서 정의된 0~5까지 정의된 데이터타입별 지정된 값이다.  
 (https://developers.google.com/protocol-buffers/docs/encoding?hl=ko)
@@ -129,8 +129,7 @@ Person에 데이터가 다음과 같이 들어간 경우
 
 각 데이터 앞의 1byte의 상위 5bit는 proto파일에 정의된 필드값과 하위 3bit는 데이터 타입에 대한 값이 들어간다.  
 그 뒤에 데이터가 문자열이면 2byte는 문자열의 길이가 저장되고 이어서 실제 문자열데이터가 들어간다.  
-숫자인 경우는 다음과 같은 방식에 의해 처리되고 저장된다.  
-먼저 protocol buffer에서의 정수처리 방식은 다음과 같다.  
+정수인 경우는 다음과 같은 방식에 의해 처리되고 저장된다.  
 1. 기록되는 정수의 값을 2진수로 변환한뒤 7bit로 나눈다.  
 2. 상위 byte를 하위 byte로 재배치한다.  
 3. 나열된 byte에서 최하위 byte를 제외한 각각의 byte의 최상위 bit(most significant bit, 줄여서 msb)에 1을 기록한다.  
@@ -139,7 +138,7 @@ Person에 데이터가 다음과 같이 들어간 경우
 필드값의 범위는 1 ~ 536,870,911(4byte에서 하위 3bit를 제외한 값)이고,  
 19000 ~ 19999의 값은 protocol buffer의 구현을 위해 지정된 값으로 사용 할 수 없다.
 
-
+참조
 https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html  
 https://developers.google.com/protocol-buffers/docs/encoding?hl=ko  
 https://jeong-pro.tistory.com/190?category=793489  
