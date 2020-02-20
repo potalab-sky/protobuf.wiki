@@ -117,8 +117,11 @@ Person에 데이터가 다음과 같이 들어간 경우
 <img src="https://user-images.githubusercontent.com/58679425/74804819-afb4a100-5324-11ea-9691-410bbf81a344.png" width=787 height=300 />  
 https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html  
 
+
 아래의 표는 proto에서 정의된 0~5까지 정의된 데이터타입별 지정된 값이다.  
 (https://developers.google.com/protocol-buffers/docs/encoding?hl=ko)
+|Value|Type|Data type|
+|-|-|-|
 |	0	|	Varint	|	int32, int64, uint32, uint64, sint32, sint64, bool, enum	|
 |	1	|	64-bit	|	fixed64, sfixed64, double	|
 |	2	|	Length-delimited	|	string, bytes, embedded messages, packed repeated fields	|
