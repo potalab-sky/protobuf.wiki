@@ -120,7 +120,6 @@ https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffer
 아래의 표는 proto에서 정의된 0~5까지 정의된 데이터타입별 지정된 값이다.  
 (https://developers.google.com/protocol-buffers/docs/encoding?hl=ko)
 |	0	|	Varint	|	int32, int64, uint32, uint64, sint32, sint64, bool, enum	|
-|	-	|	-	|	-	|
 |	1	|	64-bit	|	fixed64, sfixed64, double	|
 |	2	|	Length-delimited	|	string, bytes, embedded messages, packed repeated fields	|
 |	3	|	Start group	|	groups (deprecated)	|
